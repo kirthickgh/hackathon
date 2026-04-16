@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Business Doctor</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="three-container"></div>
+    <div id="app" class="perspective-container">
+        <!-- Login Page Section -->
+        <section id="login-page" class="view section-active">
+            <div class="glass-card auth-container">
+                <div class="image-placeholder">
+                    <svg viewBox="0 0 24 24" width="60" height="60" stroke="var(--primary)" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round" class="hero-icon">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    </svg>
+                </div>
+                <h2>Neural Login</h2>
+                <p class="subtitle">Enter your credentials to bypass firewall</p>
+                <form id="login-form">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label>Email ID</label>
+                            <input type="email" id="login-email" placeholder="ceo@startup.ai" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Access Key</label>
+                            <input type="password" id="login-pass" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-btn" style="width: 100%;">
+                        <span>Initialize Protocol</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Landing Page Section -->
+        <section id="landing-page" class="view">
+            <div class="glass-card main-hero">
+                <h1>AI Business Doctor</h1>
+                <p class="subtitle">Diagnose your business with intelligent insights</p>
+                <div class="image-placeholder">
+                    <svg viewBox="0 0 24 24" width="80" height="80" stroke="currentColor" stroke-width="1" fill="none" stroke-linecap="round" stroke-linejoin="round" class="hero-icon">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                        <path d="M12 8v8M8 12h8" opacity="0.3"></path>
+                    </svg>
+                </div>
+                <button id="start-btn" class="primary-btn">
+                    <span>Get Started</span>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                </button>
+                <div class="analysis-section glass-card">
+                    <h3><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fbbf24" stroke-width="2" style="margin-right:0.5rem"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg> Future Risk Mitigations</h3>
+                    <div id="future-risks-list" class="risk-grid"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section id="form-page" class="view">
+            <div class="glass-card form-container">
+                <h2>Diagnostic Laboratory</h2>
+                <p class="section-desc">Upload your financial report (PDF) for deep analysis.</p>
+                
+                <div class="currency-selector">
+                    <label>Currency:</label>
+                    <select id="currency" name="currency">
+                        <option value="USD">$ USD</option>
+                        <option value="EUR">€ EUR</option>
+                        <option value="INR">₹ INR</option>
+                        <option value="GBP">£ GBP</option>
+                    </select>
+                </div>
+
+                <div id="drop-zone" class="drop-zone">
+                    <div class="drop-zone-content">
+                        <svg viewBox="0 0 24 24" width="48" height="48" stroke="currentColor" stroke-width="2" fill="none">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                        </svg>
+                        <p>Drop PDF Here or <span>Browse</span></p>
+                        <input type="file" id="file-input" accept="application/pdf" hidden>
+                    </div>
+                </div>
+
+                <div class="manual-toggle">
+                    <button id="toggle-manual" class="link-btn">Or enter data manually</button>
+                </div>
+
+                <form id="analysis-form" class="manual-form hidden">
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label>Sales</label>
+                            <input type="number" id="sales" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Expenses</label>
+                            <input type="number" id="expenses" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Inventory</label>
+                            <input type="number" id="inventory" placeholder="0">
+                        </div>
+                        <div class="input-group">
+                            <label>Cash</label>
+                            <input type="number" id="cash" placeholder="0">
+                        </div>
+                    </div>
+                    <button type="submit" class="primary-btn">Analyze Manually</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Loading View -->
+        <section id="loading-page" class="view">
+            <div class="loader-container">
+                <div class="pulse-ring"></div>
+                <div class="ai-status">
+                    <h2 class="glitch-text" data-text="CONSULTING DATA">CONSULTING DATA</h2>
+                    <p class="status-msg">Extracting metrics via Neural Parser...</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Dashboard -->
+        <section id="results-page" class="view">
+            <header class="dashboard-header">
+                <div class="header-left">
+                    <span class="status-badge">Analysis Complete</span>
+                    <h2>Financial Prognosis</h2>
+                </div>
+                <button id="restart-btn" class="secondary-btn">New Diagnosis</button>
+            </header>
+
+            <div class="dashboard-grid">
+                <!-- Advanced Metric Cards -->
+                <div class="glass-card metric-card stagger-item">
+                    <span class="card-label">Health Score</span>
+                    <div class="score-circle" id="score-indicator">
+                        <svg viewBox="0 0 100 100">
+                            <circle class="bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="progress" id="score-progress" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                        <span class="score-text" id="score-value">0</span>
+                    </div>
+                    <p id="score-label" class="score-label">Calculating...</p>
+                </div>
+
+                <div class="glass-card metric-card stagger-item">
+                    <span class="card-label">Runway</span>
+                    <div class="runway-value" id="runway-value">Stable</div>
+                    <p class="card-desc">Remaining months before capital exhaustion.</p>
+                </div>
+
+                <div class="glass-card metric-card stagger-item">
+                    <span class="card-label">Monthly Burn</span>
+                    <div class="kpi-value" id="burn-value">$0.00</div>
+                    <div id="burn-status" class="badge">Healthy</div>
+                </div>
+
+                <div class="glass-card metric-card stagger-item">
+                    <span class="card-label">Net Profit</span>
+                    <div class="kpi-value" id="profit-value">$0.00</div>
+                    <div id="profit-label" class="badge">Status</div>
+                </div>
+
+                <!-- COLUMN 1: STRATEGIC SOLUTIONS (MOVED UP) -->
+                <div class="glass-card list-card problems-card stagger-item">
+                    <h3>Future Risk Factors</h3>
+                    <ul id="problems-list" class="styled-list"></ul>
+                </div>
+
+                <div class="glass-card list-card suggestions-card stagger-item">
+                    <h3>Advanced Counter-Measures</h3>
+                    <ul id="suggestions-list" class="styled-list"></ul>
+                </div>
+
+                <div class="glass-card list-card risks-card stagger-item">
+                    <h3>🛡️ Long-term Risk Mitigations</h3>
+                    <div id="risks-list" class="risk-solutions-list"></div>
+                </div>
+
+                <!-- COLUMN 2: VISUAL DATA (MOVED DOWN) -->
+                <div class="glass-card chart-card stagger-item">
+                    <h3>Prognosis Visualizer</h3>
+                    <div class="chart-container">
+                        <canvas id="financial-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="glass-card benchmark-card stagger-item">
+                    <h3>Global Market Benchmark</h3>
+                    <p class="sim-scenario">Your Net Profit Margin vs. Industry Leaders</p>
+                    <div class="chart-container">
+                        <canvas id="benchmark-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Interactive Simulation Results -->
+                <div class="glass-card simulation-card stagger-item">
+                    <h3>Simulation: Automated Optimization</h3>
+                    <p class="sim-scenario" id="sim-scenario-text">Assuming 15% efficiency gain through AI automation.</p>
+                    <div class="sim-metrics">
+                        <div class="sim-metric">
+                            <span class="label">Projected Profit</span>
+                            <span class="value" id="sim-new-profit">$0.00</span>
+                        </div>
+                        <div class="sim-metric">
+                            <span class="label">Net Impact</span>
+                            <span class="value" id="sim-change">+$0.00</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="dashboard-actions">
+                <button id="re-analyze" class="action-btn secondary">New Analysis</button>
+                <button id="goto-nexus" class="action-btn primary nexus-btn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    GKM Nexus
+                </button>
+            </div>
+        </section>
+
+        <!-- NEURAL NEXUS (FULL-SCALE PLATFORM) -->
+        <section id="nexus-page" class="view section-inactive" style="display:none;">
+            <div class="nexus-layout">
+                <!-- Sidebar -->
+                <aside class="nexus-sidebar glass-card">
+                    <div class="nexus-sidebar-header">
+                        <span class="nexus-logo-text">GKM</span>
+                        <span class="nexus-logo-sub">NEXUS</span>
+                    </div>
+                    <button id="new-chat-btn" class="new-chat-btn">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                        New Chat
+                    </button>
+                    <div class="nexus-history" id="chat-history">
+                        <div class="history-label">Previous Conversations</div>
+                        <!-- History Items will be injected here -->
+                    </div>
+                    <div class="sidebar-footer">
+                        <button id="back-to-dash" class="back-btn">← Back to Dashboard</button>
+                    </div>
+                </aside>
+
+                <!-- Chat Main -->
+                <main class="nexus-chat-area glass-card">
+                    <header class="nexus-header">
+                        <div class="nexus-brand">
+                            <div class="nexus-status-dot"></div>
+                            <div>
+                                <h2>GKM Nexus</h2>
+                                <span id="ai-engine-badge" class="ai-engine-badge">Loading AI engine...</span>
+                            </div>
+                        </div>
+                        <div class="nexus-actions">
+                            <button id="clear-chat">Clear</button>
+                        </div>
+                    </header>
+
+                    <div id="nexus-messages" class="nexus-messages">
+                        <div class="nexus-bubble ai gkm-welcome">
+                            <strong>GKM Nexus online.</strong> I have synchronized your business diagnostics and I am ready to provide strategic intelligence. Ask me about growth strategies, risk analysis, hiring, cost optimization, or any business challenge. What is our first objective?
+                        </div>
+                    </div>
+
+                    <div class="nexus-input-form">
+                        <div id="typing-indicator" class="typing-indicator hidden">AI is synthesizing response...</div>
+                        <div class="input-wrapper">
+                            <input type="text" id="nexus-input" placeholder="Enter command or query (e.g. 'Draft a hiring plan')...">
+                            <button id="nexus-send">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polyline points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                </main>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
